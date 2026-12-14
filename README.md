@@ -1,6 +1,6 @@
 # my-gopro
 
-Five tuned video presets for the **GoPro HERO9 Black**, stored as JSON so a dashboard can read them later.
+Five tuned video presets for the **GoPro HERO9 Black**, stored as JSON, plus a web app / PWA that shows them as cards and sends them to the camera over Bluetooth.
 
 The main reason this exists: **out of the box, GoPro indoor footage looks worse than a modern phone.** The fix is mostly about stopping the camera from choosing a slow shutter and very high ISO indoors.
 
@@ -50,14 +50,58 @@ The HERO9 has a small 1/2.3 inch sensor from 2020. A current phone has a much la
 
 Keep the camera on the latest firmware: GoPro Quik app > camera > Update.
 
+## Dashboard (web app + PWA)
+
+A small React app that shows each preset as a card with a preview, a 50Hz / 60Hz switch, a tick-off checklist of every setting, and a **Send to camera** button.
+
+### Sending to the camera: what works where
+
+| Device | Browse presets + checklist | One-tap send over Bluetooth |
+|---|---|---|
+| iPhone (Safari, Home Screen app, Chrome for iOS) | Yes, works offline | **No**: Apple blocks Web Bluetooth on iOS |
+| iPhone with the **Bluefy** browser (App Store) | Yes | Yes |
+| Android (Chrome) | Yes | Yes |
+| Mac / Windows / ChromeOS (Chrome or Edge) | Yes | Yes |
+
+**What gets sent:** GoPro's Bluetooth API (Open GoPro) only exposes the basic video settings on the HERO9: **Resolution, FPS, Lens, HyperSmooth and Anti-Flicker**. Protune values (shutter, ISO, white balance, EV, sharpness, color, bit rate, wind) are not in the API, so the app lists them as a checklist to set on the camera. Settings that were sent get ticked automatically.
+
+Bluetooth needs HERO9 firmware **v1.70 or later**. The first time, put the camera in pairing mode: Preferences > Connections > Connect Device > GoPro Quik App.
+
+> The Bluetooth code follows GoPro's official Open GoPro SDK and was tested against a simulated camera, **not yet a real HERO9**. Values marked `verify` in `src/lib/gopro/hero9.ts` are the most likely to need adjusting.
+
+### Install on iPhone
+
+Open the site in Safari, tap **Share**, then **Add to Home Screen**. It opens full screen and works offline.
+
+### Run locally
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # validates presets/*.json, type-checks, builds to dist/
+```
+
+### Deploy to Vercel
+
+1. In Vercel: **Add New > Project**, import `raghav848/my-gopro`.
+2. Keep the detected settings (framework Vite, build `npm run build`, output `dist`; also in `vercel.json`).
+3. Deploy. Every push to `main` redeploys; pushes to other branches get preview URLs.
+
+Web Bluetooth needs HTTPS, which Vercel provides.
+
+### Add or change a preset
+
+Add a file to `presets/` (the number prefix sets the order) following `schema/preset.schema.json`. The build fails if a preset does not match the schema. To show a real still instead of the drawing, put the image in `public/previews/` and set `"previewImage": "/previews/<name>.jpg"`.
+
 ## Repo layout
 
 ```
 presets/                   one JSON file per preset (the source of truth)
 schema/preset.schema.json  shape every preset must follow (HERO9 menu values)
-docs/ROADMAP.md            plan for the dashboard + one-click apply to the camera
+src/                       dashboard (React + Vite)
+  lib/gopro/ble.ts         Web Bluetooth client for the Open GoPro API
+  lib/gopro/hero9.ts       preset values -> HERO9 setting IDs
+public/                    icons and static files for the PWA
+scripts/                   preset validation, icon generation
+docs/ROADMAP.md            what is done and what is next
 ```
-
-## Next
-
-See [docs/ROADMAP.md](docs/ROADMAP.md) for the dashboard (preset cards, Vercel deploy) and the plan to push a preset to the camera over Bluetooth from the browser.
