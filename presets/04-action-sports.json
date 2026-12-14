@@ -1,0 +1,44 @@
+{
+  "id": "action-sports",
+  "name": "Action / Sports",
+  "summary": "Smooth, crisp 60 fps with maximum stabilisation, ready to post straight from the camera.",
+  "useCase": ["Cycling", "Running", "Skiing and snowboarding", "Motorbike", "Water sports"],
+  "tags": ["action", "outdoor", "daylight"],
+  "cameras": ["HERO13 Black", "HERO12 Black", "HERO11 Black"],
+  "settings": {
+    "resolution": "4K",
+    "aspectRatio": "16:9",
+    "fps": 60,
+    "lens": "SuperView",
+    "hypersmooth": "AutoBoost",
+    "hdr": false,
+    "protune": {
+      "bitrate": "High",
+      "bitDepth": "10-bit",
+      "color": "GoPro",
+      "whiteBalance": "Auto",
+      "isoMin": 100,
+      "isoMax": 400,
+      "shutter": "Auto",
+      "evComp": 0,
+      "sharpness": "Medium",
+      "audio": "Wind"
+    }
+  },
+  "alternatives": [
+    "Slow motion: 2.7K at 120 fps, played back at 24 or 30 fps for 4x to 5x slow-mo.",
+    "HyperView (8:7 sensors) for the most immersive chest or helmet mount look.",
+    "Linear + Horizon Lock for bike and handlebar mounts where the horizon must stay level."
+  ],
+  "why": [
+    "60 fps keeps fast motion smooth and allows 2x slow motion in editing.",
+    "Auto shutter in daylight runs very fast, freezing motion so each frame is sharp.",
+    "ISO Max 400 is plenty outdoors and stops the camera adding noise when you pass through shade.",
+    "AutoBoost adds extra stabilisation only when the shake gets heavy.",
+    "Wind audio cuts the roar from speed and open air."
+  ],
+  "tips": [
+    "This preset is for daylight. Indoors or at dusk, switch to Indoor Clean or Low Light.",
+    "Chest and helmet mounts look best with SuperView or HyperView; handheld looks best with Wide or Linear."
+  ]
+}

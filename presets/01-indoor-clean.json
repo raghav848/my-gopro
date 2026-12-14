@@ -1,0 +1,50 @@
+{
+  "id": "indoor-clean",
+  "name": "Indoor Clean",
+  "summary": "Low-noise, flicker-free, no fisheye. The fix for the camera's weak default indoor look.",
+  "useCase": ["Home videos", "Rooms and offices", "Restaurants", "Events under artificial light"],
+  "tags": ["indoor", "low-noise", "everyday"],
+  "cameras": ["HERO13 Black", "HERO12 Black", "HERO11 Black"],
+  "settings": {
+    "resolution": "4K",
+    "aspectRatio": "16:9",
+    "fps": 30,
+    "lens": "Linear",
+    "hypersmooth": "On",
+    "hdr": false,
+    "protune": {
+      "bitrate": "High",
+      "bitDepth": "10-bit",
+      "color": "GoPro",
+      "whiteBalance": "4000K",
+      "isoMin": 100,
+      "isoMax": 800,
+      "shutter": "1/60",
+      "evComp": 0,
+      "sharpness": "Low",
+      "audio": "Auto"
+    }
+  },
+  "regionVariants": {
+    "50Hz": { "fps": 25, "protune": { "shutter": "1/50" } },
+    "60Hz": { "fps": 30, "protune": { "shutter": "1/60" } }
+  },
+  "alternatives": [
+    "White balance 3200K under warm yellow bulbs, 5000K near a big window.",
+    "Turn HDR on at 4K30 if a bright window is in the frame (HERO12/13 only).",
+    "Raise ISO Max to 1600 only if the room is too dark at 800; noise climbs fast above that."
+  ],
+  "why": [
+    "Default Auto shutter drops very slow indoors and then ISO climbs as high as 6400. That is where the smeared, noisy look comes from. Locking the shutter to 2x the frame rate and capping ISO at 800 keeps it clean.",
+    "The shutter is a multiple of the mains frequency (1/50 for 50Hz, 1/60 for 60Hz), so LED and tube lights do not flicker or band.",
+    "Linear lens removes the fisheye stretch that makes rooms look odd next to phone footage.",
+    "Sharpness High (default) adds halos and makes noise crunchy. Low looks closer to a phone and can be sharpened in editing.",
+    "A fixed white balance stops the colour drifting between warm and cold as you move between lights.",
+    "10-bit and High bitrate give more room to lift shadows without blocky banding."
+  ],
+  "tips": [
+    "Light is worth more than any setting: open curtains, turn on every lamp, face the light source.",
+    "Set Preferences > Anti-Flicker to match your country (50Hz: India, Europe, UK, Australia; 60Hz: US, Canada, Mexico, most of South America).",
+    "HyperSmooth On, not AutoBoost: Boost crops in, which means less light per pixel."
+  ]
+}

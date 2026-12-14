@@ -1,0 +1,47 @@
+{
+  "id": "vlog",
+  "name": "Vlog / Talking Head",
+  "summary": "Natural face shape, level horizon and clear voice, for selfie-style recording.",
+  "useCase": ["Vlogging", "Talking to camera", "Walk-and-talk", "Reels and Shorts"],
+  "tags": ["vlog", "selfie", "social"],
+  "cameras": ["HERO13 Black", "HERO12 Black", "HERO11 Black"],
+  "settings": {
+    "resolution": "4K",
+    "aspectRatio": "16:9",
+    "fps": 30,
+    "lens": "Linear + Horizon Leveling",
+    "hypersmooth": "On",
+    "hdr": false,
+    "protune": {
+      "bitrate": "High",
+      "bitDepth": "10-bit",
+      "color": "GoPro",
+      "whiteBalance": "Auto",
+      "isoMin": 100,
+      "isoMax": 1600,
+      "shutter": "Auto",
+      "evComp": 0,
+      "sharpness": "Low",
+      "audio": "Stereo"
+    }
+  },
+  "regionVariants": {
+    "50Hz": { "fps": 25 },
+    "60Hz": { "fps": 30 }
+  },
+  "alternatives": [
+    "Shooting only for Reels, Shorts or TikTok: aspect ratio 9:16 (HERO12/13), so the frame is already vertical.",
+    "Indoors at a desk: use Indoor Clean instead; locking the shutter there beats Auto.",
+    "Outdoors with wind: switch Audio to Wind, or use the Media Mod or a wireless mic."
+  ],
+  "why": [
+    "Linear stops your face being stretched at arm's length, which is the biggest giveaway of action-cam footage.",
+    "Horizon Leveling keeps the frame straight while you walk and gesture.",
+    "Auto shutter is fine here because you move between light conditions, and ISO Max 1600 lets it cope with going inside.",
+    "Sharpness Low is kinder to skin."
+  ],
+  "tips": [
+    "The camera's built-in mics are average. A wireless lav mic is the single biggest upgrade for vlogs.",
+    "Hold the camera slightly above eye level and face toward the light."
+  ]
+}
