@@ -20,7 +20,7 @@
       "shutter": "Auto",
       "evComp": 0,
       "sharpness": "Medium",
-      "windReduction": "On"
+      "windReduction": "Auto"
     }
   },
   "alternatives": [
@@ -34,7 +34,7 @@
     "Auto shutter in daylight runs very fast, freezing motion so each frame is sharp.",
     "ISO Max 400 is plenty outdoors and stops the camera adding noise when you pass through shade.",
     "HyperSmooth High is steadier than On without the bigger crop of Boost.",
-    "Wind reduction On cuts the roar from speed and open air."
+    "Wind stays on Auto, which turns wind reduction on when the camera hears wind. (QR codes can't change Wind, so presets keep the camera's Auto.)"
   ],
   "tips": [
     "This preset is for daylight. Indoors or at dusk, switch to Indoor Clean or Low Light.",

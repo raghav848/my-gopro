@@ -59,7 +59,8 @@ const LENS: Record<string, number> = {
 };
 
 // HERO9 menu says Off / On / High / Boost. The API names them
-// Off / Low / High / Boost, so "On" is sent as Low (1). verify
+// Off / Low / High / Boost, so "On" is sent as Low (1). The community goprocam
+// library uses the same value (ON = 1) for setting 135.
 const HYPERSMOOTH: Record<string, number> = {
   Off: 0,
   On: 1,

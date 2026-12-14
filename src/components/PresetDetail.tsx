@@ -1,14 +1,15 @@
 import { useMemo, useState } from "react";
 import { planFor } from "../lib/gopro/hero9";
+import { buildLabsCommand } from "../lib/gopro/labsQr";
 import { hasRegionVariants, settingsFor } from "../lib/presets";
 import { rowsFor } from "../lib/rows";
 import type { Preset, Region } from "../lib/types";
-import { useStored } from "../lib/useStored";
-import { bluetoothAvailable } from "../lib/gopro/ble";
-import { ApplyPanel } from "./ApplyPanel";
-import { Checklist } from "./Checklist";
+import { BluetoothPanel } from "./BluetoothPanel";
+import { LabsApply } from "./LabsApply";
+import { LabsSetup } from "./LabsSetup";
 import { PreviewArt } from "./PreviewArt";
 import { RegionToggle } from "./RegionToggle";
+import { SettingsTable } from "./SettingsTable";
 
 interface Props {
   preset: Preset;
@@ -17,15 +18,11 @@ interface Props {
 }
 
 export function PresetDetail({ preset, region, onRegion }: Props) {
-  const settings = settingsFor(preset, region);
+  const settings = useMemo(() => settingsFor(preset, region), [preset, region]);
+  const labs = useMemo(() => buildLabsCommand(settings), [settings]);
   const plan = useMemo(() => planFor(settings, region), [settings, region]);
   const rows = useMemo(() => rowsFor(settings, region), [settings, region]);
-  const presetKey = `${preset.id}:${region}`;
-  const [checked, setChecked] = useStored<string[]>(`checks:${presetKey}`, []);
   const [shared, setShared] = useState(false);
-
-  const toggle = (key: string) => setChecked((c) => (c.includes(key) ? c.filter((k) => k !== key) : [...c, key]));
-  const markDone = (keys: string[]) => setChecked((c) => Array.from(new Set([...c, ...keys])));
 
   const share = async () => {
     const url = window.location.href;
@@ -70,16 +67,13 @@ export function PresetDetail({ preset, region, onRegion }: Props) {
 
       <div className="detail-grid">
         <div className="col">
-          <ApplyPanel presetKey={presetKey} plan={plan} onApplied={markDone} />
-          <Checklist rows={rows} checked={checked} onToggle={toggle} autoAvailable={bluetoothAvailable()} />
-          {checked.length > 0 && (
-            <button className="btn ghost small reset" onClick={() => setChecked([])}>
-              Clear ticks
-            </button>
-          )}
+          <LabsApply name={preset.name} labs={labs} />
+          <LabsSetup />
+          <BluetoothPanel presetKey={`${preset.id}:${region}`} plan={plan} />
         </div>
 
         <div className="col">
+          <SettingsTable rows={rows} />
           <Notes title="Why these values" items={preset.why} />
           {preset.tips && <Notes title="Tips" items={preset.tips} />}
           {preset.alternatives && <Notes title="Variations" items={preset.alternatives} />}

@@ -34,7 +34,8 @@ export default function App() {
             <section className="intro">
               <h1>Five looks for your HERO9</h1>
               <p className="muted">
-                Tuned to beat the default indoor look. Pick one, send the basics over Bluetooth, and tick off the Protune values on the camera.
+                Tuned to beat the default indoor look. Open a preset and point your GoPro at its QR code: every setting, Protune included, in one
+                scan. Needs the free GoPro Labs firmware, installed once.
               </p>
               <div className="region-row">
                 <span className="muted small">Mains power where you film</span>
@@ -53,7 +54,7 @@ export default function App() {
       </main>
 
       <footer className="foot muted small">
-        Presets live in <code>presets/*.json</code>. Values not yet tested on a camera; Bluetooth via the Open GoPro API.
+        Presets live in <code>presets/*.json</code>. QR codes use GoPro Labs; Bluetooth uses the Open GoPro API. Not yet tested on a camera.
       </footer>
     </div>
   );
