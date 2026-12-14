@@ -1,44 +1,42 @@
 {
   "id": "cinematic",
   "name": "Cinematic 24p",
-  "summary": "Maximum detail and dynamic range in a flat image you grade afterwards. Film-like motion.",
+  "summary": "Maximum detail in a flat image you grade afterwards. Film-like motion.",
   "useCase": ["Travel films", "B-roll", "Short films", "Anything you will colour-grade"],
   "tags": ["cinematic", "grading", "outdoor"],
-  "cameras": ["HERO13 Black", "HERO12 Black"],
+  "cameras": ["HERO9 Black"],
   "settings": {
-    "resolution": "5.3K",
+    "resolution": "5K",
     "aspectRatio": "16:9",
     "fps": 24,
     "lens": "Linear",
     "hypersmooth": "On",
-    "hdr": false,
     "protune": {
       "bitrate": "High",
-      "bitDepth": "10-bit",
-      "color": "Log",
+      "color": "Flat",
       "whiteBalance": "5500K",
       "isoMin": 100,
       "isoMax": 400,
       "shutter": "1/48",
       "evComp": 0,
       "sharpness": "Low",
-      "audio": "Auto"
+      "windReduction": "Auto"
     }
   },
   "alternatives": [
-    "Use Color Flat on HERO11 (no Log) or if you want a lighter grade.",
-    "Use aspect ratio 8:7 to reframe later for both 16:9 and 9:16 from one clip.",
-    "Indoors, use 4K instead of 5.3K: 5.3K pixels are smaller and noisier in poor light."
+    "Use 4K instead of 5K indoors or in shade: 5K pixels are smaller and noisier in poor light.",
+    "Use 4K 4:3 if you want to reframe later for both 16:9 and vertical from one clip.",
+    "Color GoPro if you do not plan to grade; Flat looks washed out until it is edited."
   ],
   "why": [
     "The 180 degree rule (shutter = 1 / (2 x fps)) gives natural motion blur, which is what reads as cinematic.",
-    "Log keeps the most highlight and shadow detail, which matters on a small sensor that clips quickly.",
+    "Flat keeps more highlight and shadow detail than GoPro color. The HERO9 records 8-bit only, so grade gently: pushing colours hard causes banding.",
     "Fixed 5500K white balance keeps colour consistent between clips so the grade matches across a whole edit.",
     "ISO Max 400 keeps the image clean enough to survive grading."
   ],
   "tips": [
-    "In daylight 1/48 overexposes: you need an ND filter (ND8 to ND32) to keep that shutter speed.",
-    "Log looks grey on purpose. Apply the GoPro Log LUT (or any Rec.709 LUT) in your editor.",
-    "Without an ND filter, set Shutter to Auto. You lose the motion blur, not the colour benefits."
+    "In daylight 1/48 overexposes: you need an ND filter (ND8 to ND32) that fits the HERO9 lens cover.",
+    "Without an ND filter, set Shutter to Auto. You lose the motion blur, not the colour benefits.",
+    "In the editor, add contrast and saturation back to Flat footage, or apply a simple Rec.709 LUT."
   ]
 }

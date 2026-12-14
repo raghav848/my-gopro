@@ -1,20 +1,18 @@
 {
   "id": "action-sports",
   "name": "Action / Sports",
-  "summary": "Smooth, crisp 60 fps with maximum stabilisation, ready to post straight from the camera.",
+  "summary": "Smooth, crisp 60 fps with strong stabilisation, ready to post straight from the camera.",
   "useCase": ["Cycling", "Running", "Skiing and snowboarding", "Motorbike", "Water sports"],
   "tags": ["action", "outdoor", "daylight"],
-  "cameras": ["HERO13 Black", "HERO12 Black", "HERO11 Black"],
+  "cameras": ["HERO9 Black"],
   "settings": {
     "resolution": "4K",
     "aspectRatio": "16:9",
     "fps": 60,
-    "lens": "SuperView",
-    "hypersmooth": "AutoBoost",
-    "hdr": false,
+    "lens": "Wide",
+    "hypersmooth": "High",
     "protune": {
       "bitrate": "High",
-      "bitDepth": "10-bit",
       "color": "GoPro",
       "whiteBalance": "Auto",
       "isoMin": 100,
@@ -22,23 +20,24 @@
       "shutter": "Auto",
       "evComp": 0,
       "sharpness": "Medium",
-      "audio": "Wind"
+      "windReduction": "On"
     }
   },
   "alternatives": [
     "Slow motion: 2.7K at 120 fps, played back at 24 or 30 fps for 4x to 5x slow-mo.",
-    "HyperView (8:7 sensors) for the most immersive chest or helmet mount look.",
-    "Linear + Horizon Lock for bike and handlebar mounts where the horizon must stay level."
+    "SuperView for the most immersive chest or helmet mount look. The camera only offers it at some resolution and frame rate combinations; if it is greyed out, drop to 2.7K.",
+    "HyperSmooth Boost for very rough rides (mountain bike, motorbike). It crops in more and is not offered in every mode.",
+    "Linear + Horizon Leveling for bike and handlebar mounts where the horizon must stay level (up to 4K30 / 2.7K60)."
   ],
   "why": [
     "60 fps keeps fast motion smooth and allows 2x slow motion in editing.",
     "Auto shutter in daylight runs very fast, freezing motion so each frame is sharp.",
     "ISO Max 400 is plenty outdoors and stops the camera adding noise when you pass through shade.",
-    "AutoBoost adds extra stabilisation only when the shake gets heavy.",
-    "Wind audio cuts the roar from speed and open air."
+    "HyperSmooth High is steadier than On without the bigger crop of Boost.",
+    "Wind reduction On cuts the roar from speed and open air."
   ],
   "tips": [
     "This preset is for daylight. Indoors or at dusk, switch to Indoor Clean or Low Light.",
-    "Chest and helmet mounts look best with SuperView or HyperView; handheld looks best with Wide or Linear."
+    "Chest and helmet mounts look best with SuperView or Wide; handheld looks best with Wide or Linear."
   ]
 }

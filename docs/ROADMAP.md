@@ -1,5 +1,7 @@
 # Roadmap: preset dashboard + one-click apply
 
+Camera: **GoPro HERO9 Black**.
+
 Goal: a web page (hosted on Vercel) that shows every preset as a card, and with one click sends that preset to the GoPro. Later, the reverse: read the camera's current settings and save them as a new preset.
 
 ## Phase 1: Dashboard (read-only)
@@ -36,11 +38,12 @@ GoPro's official **Open GoPro** API works over two links:
 
 ### Work items
 
+- [ ] Update the HERO9 to the latest firmware first. Open GoPro needs HERO9 firmware v1.70 or later.
 - [ ] Spike: connect from Chrome to the camera and change one setting (e.g. resolution). This proves pairing works through Web Bluetooth before building anything else.
-- [ ] `web/lib/opengopro-map.ts`: table from our menu labels to Open GoPro setting/option IDs, per camera model. Take IDs from the official Open GoPro spec for the exact model and firmware; do not guess them, as they differ between models.
+- [ ] `web/lib/opengopro-map.ts`: table from our menu labels to Open GoPro setting/option IDs, for the HERO9 Black. Take IDs from the official Open GoPro spec for the HERO9 and its firmware; do not guess them. Some settings may not be writable over the API on the HERO9; the spike should list which ones are.
 - [ ] Order of writes: resolution and FPS first (they limit which lens and HyperSmooth values are allowed), then lens, HyperSmooth, then Protune values.
-- [ ] Detect the camera model on connect and warn when a preset was not made for it.
-- [ ] Optionally save the preset as a named custom preset on the camera, so it stays after power off.
+- [ ] Read the camera model on connect and warn if it is not a HERO9 Black (in case another camera is added later).
+- [ ] Check whether settings written over the API stick after power off on the HERO9. If not, the page applies them to the active preset each session, or you save them as a custom preset on the camera by hand once.
 
 ## Phase 3: Camera to web
 
@@ -49,5 +52,4 @@ GoPro's official **Open GoPro** API works over two links:
 
 ## Open questions
 
-- Which exact camera model and firmware? (Changes which settings and IDs exist.)
 - Mostly desktop Chrome, Android, or iPhone? (Decides whether Web Bluetooth is enough.)

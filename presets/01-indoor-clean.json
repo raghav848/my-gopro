@@ -4,17 +4,15 @@
   "summary": "Low-noise, flicker-free, no fisheye. The fix for the camera's weak default indoor look.",
   "useCase": ["Home videos", "Rooms and offices", "Restaurants", "Events under artificial light"],
   "tags": ["indoor", "low-noise", "everyday"],
-  "cameras": ["HERO13 Black", "HERO12 Black", "HERO11 Black"],
+  "cameras": ["HERO9 Black"],
   "settings": {
     "resolution": "4K",
     "aspectRatio": "16:9",
     "fps": 30,
     "lens": "Linear",
     "hypersmooth": "On",
-    "hdr": false,
     "protune": {
       "bitrate": "High",
-      "bitDepth": "10-bit",
       "color": "GoPro",
       "whiteBalance": "4000K",
       "isoMin": 100,
@@ -22,7 +20,7 @@
       "shutter": "1/60",
       "evComp": 0,
       "sharpness": "Low",
-      "audio": "Auto"
+      "windReduction": "Auto"
     }
   },
   "regionVariants": {
@@ -31,7 +29,7 @@
   },
   "alternatives": [
     "White balance 3200K under warm yellow bulbs, 5000K near a big window.",
-    "Turn HDR on at 4K30 if a bright window is in the frame (HERO12/13 only).",
+    "If 4K is still too noisy, try 2.7K: lower resolution hides noise better on this sensor.",
     "Raise ISO Max to 1600 only if the room is too dark at 800; noise climbs fast above that."
   ],
   "why": [
@@ -40,11 +38,11 @@
     "Linear lens removes the fisheye stretch that makes rooms look odd next to phone footage.",
     "Sharpness High (default) adds halos and makes noise crunchy. Low looks closer to a phone and can be sharpened in editing.",
     "A fixed white balance stops the colour drifting between warm and cold as you move between lights.",
-    "10-bit and High bitrate give more room to lift shadows without blocky banding."
+    "Bitrate High (100 Mbps) avoids blocky compression in dark, noisy areas."
   ],
   "tips": [
     "Light is worth more than any setting: open curtains, turn on every lamp, face the light source.",
-    "Set Preferences > Anti-Flicker to match your country (50Hz: India, Europe, UK, Australia; 60Hz: US, Canada, Mexico, most of South America).",
-    "HyperSmooth On, not AutoBoost: Boost crops in, which means less light per pixel."
+    "Set Preferences > General > Anti-Flicker to match your country (50Hz: India, Europe, UK, Australia; 60Hz: US, Canada, Mexico, most of South America).",
+    "HyperSmooth On, not High or Boost: those crop in more, which means less light per pixel."
   ]
 }
