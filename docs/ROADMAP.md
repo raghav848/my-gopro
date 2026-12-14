@@ -1,55 +1,41 @@
-# Roadmap: preset dashboard + one-click apply
+# Roadmap
 
-Camera: **GoPro HERO9 Black**.
+Camera: **GoPro HERO9 Black**. Phone: **iPhone 13**.
 
-Goal: a web page (hosted on Vercel) that shows every preset as a card, and with one click sends that preset to the GoPro. Later, the reverse: read the camera's current settings and save them as a new preset.
+Goal: a web app + PWA (hosted on Vercel) that shows every preset as a card and, with one tap, sends that preset to the GoPro. Later, the reverse: read the camera's settings and save them as a new preset.
 
-## Phase 1: Dashboard (read-only)
+## Phase 1: Dashboard (done)
 
-- Next.js (or plain Vite + React) app in `web/`, deployed to Vercel.
-- At build time, read `presets/*.json` and validate them against `schema/preset.schema.json`.
-- One card per preset: name, summary, tags, key values (Res / FPS / Lens / Shutter / ISO), and a short sample clip or still as the preview image.
-- Detail view: full settings table, the `why` and `tips` text, and a 50Hz / 60Hz toggle that applies `regionVariants`.
-- Adding a preset = adding a JSON file to `presets/`. Vercel redeploys on push.
+- [x] React + Vite app at the repo root, deployable to Vercel as-is.
+- [x] Presets read from `presets/*.json` at build time, validated against the schema before every build.
+- [x] Preset cards with a drawn preview that reflects lens, color profile and white balance (or a real still via `previewImage`).
+- [x] Detail page: settings checklist grouped like the camera menus, tick state saved on the device, 50Hz / 60Hz switch, why / tips / variations, share link.
+- [x] PWA: installable from Safari (Add to Home Screen), works offline, iPhone safe areas.
 
-## Phase 2: One-click apply to the camera (Web Bluetooth)
+## Phase 2: One-tap apply over Bluetooth (built, needs a real-camera test)
 
-### Why Bluetooth and not Wi-Fi
+- [x] Web Bluetooth client for the Open GoPro API (`src/lib/gopro/ble.ts`): connect, switch to Video mode, write settings one at a time, read each result.
+- [x] HERO9 mapping (`src/lib/gopro/hero9.ts`) from the official Open GoPro SDK: Resolution (2), FPS (3), Anti-Flicker (134), Lens (121), HyperSmooth (135).
+- [x] Per-setting result in the UI; settings that were sent are ticked in the checklist.
+- [ ] **Test on the HERO9** with Chrome on a computer or Android, or Bluefy on the iPhone. Check:
+  - HyperSmooth "On" is accepted as value 1 (the API calls it "Low").
+  - Which anti-flicker values the HERO9 accepts (the app tries 3 then 1 for 50Hz, 2 then 0 for 60Hz).
+  - Whether settings stay after the camera powers off.
 
-GoPro's official **Open GoPro** API works over two links:
+### Why the iPhone can't do one-tap from Safari
 
-| Link | From a Vercel web page | Notes |
-|------|------------------------|-------|
-| **Bluetooth LE** | Works via the Web Bluetooth API | Settings can be read and written over BLE. This is the route. |
-| Wi-Fi (HTTP at `10.5.5.9:8080`) | Blocked | The page is HTTPS, the camera is plain HTTP on a local address, so the browser refuses (mixed content / private network access). The phone also loses internet while on the camera's Wi-Fi. |
+Apple does not implement Web Bluetooth in any iOS browser, including Home Screen web apps. The Wi-Fi route does not help either: the camera's API is plain HTTP on `10.5.5.9`, which an HTTPS page is not allowed to call, and the phone loses internet while on the camera's Wi-Fi.
 
-### Browser support (important)
+Options for one-tap from the iPhone:
 
-- Works: **Chrome or Edge** on Windows, macOS, Android, ChromeOS.
-- Does not work: **Safari on iPhone/iPad, and every iOS browser** (Apple does not expose Web Bluetooth). From an iPhone you would need a Web Bluetooth browser app (e.g. Bluefy) or a small native app later.
-
-### Flow
-
-1. User clicks **Apply to GoPro** on a card.
-2. Page calls `navigator.bluetooth.requestDevice` filtered on the GoPro BLE service; the browser shows its device picker.
-3. First time only: camera must be in pairing mode (Preferences > Wireless Connections > Connect Device).
-4. Page maps each preset value (e.g. `lens: "Linear"`) to its Open GoPro setting ID and option ID, and writes them one by one to the settings characteristic, checking each response.
-5. Card shows per-setting success/failure. Anything the model does not support is skipped and reported.
-
-### Work items
-
-- [ ] Update the HERO9 to the latest firmware first. Open GoPro needs HERO9 firmware v1.70 or later.
-- [ ] Spike: connect from Chrome to the camera and change one setting (e.g. resolution). This proves pairing works through Web Bluetooth before building anything else.
-- [ ] `web/lib/opengopro-map.ts`: table from our menu labels to Open GoPro setting/option IDs, for the HERO9 Black. Take IDs from the official Open GoPro spec for the HERO9 and its firmware; do not guess them. Some settings may not be writable over the API on the HERO9; the spike should list which ones are.
-- [ ] Order of writes: resolution and FPS first (they limit which lens and HyperSmooth values are allowed), then lens, HyperSmooth, then Protune values.
-- [ ] Read the camera model on connect and warn if it is not a HERO9 Black (in case another camera is added later).
-- [ ] Check whether settings written over the API stick after power off on the HERO9. If not, the page applies them to the active preset each session, or you save them as a custom preset on the camera by hand once.
+1. **Bluefy** (works today): a free App Store browser with Web Bluetooth. Open the Vercel URL in it.
+2. **Native wrapper** (later): package this same app with Capacitor and a BLE plugin, so it installs as a real iPhone app. Needs a Mac with Xcode and an Apple developer account to install on the phone.
 
 ## Phase 3: Camera to web
 
 - [ ] "Read from camera": query the current settings over BLE and show them as a draft preset card.
-- [ ] "Save": either download the JSON, or open a GitHub pull request to this repo with the new file (needs a GitHub login in the app), so Vercel redeploys with it.
+- [ ] "Save": download the JSON, or open a GitHub pull request to this repo with the new file, so Vercel redeploys with it.
 
-## Open questions
+## Not possible with the public API on HERO9
 
-- Mostly desktop Chrome, Android, or iPhone? (Decides whether Web Bluetooth is enough.)
+Setting Protune values (shutter, ISO, white balance, EV, sharpness, color, bit rate, wind) and creating named custom presets. These stay as a checklist.

@@ -4,44 +4,147 @@
   "title": "GoPro HERO9 Black video preset",
   "description": "One recording preset. Values use the labels shown in the HERO9 Black menu so they can be set by hand today, and mapped to Open GoPro setting IDs later by the dashboard.",
   "type": "object",
-  "required": ["id", "name", "summary", "useCase", "cameras", "settings", "why"],
+  "required": [
+    "id",
+    "name",
+    "summary",
+    "useCase",
+    "cameras",
+    "settings",
+    "why"
+  ],
   "additionalProperties": false,
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-    "name": { "type": "string" },
-    "summary": { "type": "string", "description": "One line for a preview card." },
-    "useCase": { "type": "array", "items": { "type": "string" } },
-    "tags": { "type": "array", "items": { "type": "string" } },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string",
+      "description": "One line for a preview card."
+    },
+    "previewImage": {
+      "type": "string",
+      "description": "Optional path to a real still from the camera, e.g. /previews/indoor-clean.jpg (put the file in public/previews). Without it the dashboard draws an illustration."
+    },
+    "useCase": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "cameras": {
       "type": "array",
       "description": "Models the values were chosen for.",
-      "items": { "type": "string" }
+      "items": {
+        "type": "string"
+      }
     },
     "settings": {
       "type": "object",
-      "required": ["resolution", "aspectRatio", "fps", "lens", "hypersmooth", "protune"],
+      "required": [
+        "resolution",
+        "aspectRatio",
+        "fps",
+        "lens",
+        "hypersmooth",
+        "protune"
+      ],
       "additionalProperties": false,
       "properties": {
-        "resolution": { "enum": ["5K", "4K", "2.7K", "1440p", "1080p"] },
-        "aspectRatio": { "enum": ["16:9", "4:3"] },
-        "fps": { "type": "number" },
-        "lens": {
-          "enum": ["SuperView", "Wide", "Linear", "Linear + Horizon Leveling", "Narrow"]
+        "resolution": {
+          "enum": [
+            "5K",
+            "4K",
+            "2.7K",
+            "1440p",
+            "1080p"
+          ]
         },
-        "hypersmooth": { "enum": ["Off", "On", "High", "Boost"] },
+        "aspectRatio": {
+          "enum": [
+            "16:9",
+            "4:3"
+          ]
+        },
+        "fps": {
+          "type": "number"
+        },
+        "lens": {
+          "enum": [
+            "SuperView",
+            "Wide",
+            "Linear",
+            "Linear + Horizon Leveling",
+            "Narrow"
+          ]
+        },
+        "hypersmooth": {
+          "enum": [
+            "Off",
+            "On",
+            "High",
+            "Boost"
+          ]
+        },
         "protune": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "bitrate": { "enum": ["Standard", "High"] },
-            "color": { "enum": ["GoPro", "Flat"] },
-            "whiteBalance": { "type": "string", "description": "Auto, Native, or a Kelvin value like 4000K" },
-            "isoMin": { "type": "integer" },
-            "isoMax": { "type": "integer" },
-            "shutter": { "type": "string", "description": "Auto, or a fraction like 1/60" },
-            "evComp": { "type": "number", "minimum": -2, "maximum": 2 },
-            "sharpness": { "enum": ["Low", "Medium", "High"] },
-            "windReduction": { "enum": ["Auto", "On", "Off"] }
+            "bitrate": {
+              "enum": [
+                "Standard",
+                "High"
+              ]
+            },
+            "color": {
+              "enum": [
+                "GoPro",
+                "Flat"
+              ]
+            },
+            "whiteBalance": {
+              "type": "string",
+              "description": "Auto, Native, or a Kelvin value like 4000K"
+            },
+            "isoMin": {
+              "type": "integer"
+            },
+            "isoMax": {
+              "type": "integer"
+            },
+            "shutter": {
+              "type": "string",
+              "description": "Auto, or a fraction like 1/60"
+            },
+            "evComp": {
+              "type": "number",
+              "minimum": -2,
+              "maximum": 2
+            },
+            "sharpness": {
+              "enum": [
+                "Low",
+                "Medium",
+                "High"
+              ]
+            },
+            "windReduction": {
+              "enum": [
+                "Auto",
+                "On",
+                "Off"
+              ]
+            }
           }
         }
       }
@@ -50,12 +153,31 @@
       "type": "object",
       "description": "Overrides for mains frequency, to stop indoor lights flickering. Set Preferences > Anti-Flicker to match.",
       "properties": {
-        "50Hz": { "type": "object" },
-        "60Hz": { "type": "object" }
+        "50Hz": {
+          "type": "object"
+        },
+        "60Hz": {
+          "type": "object"
+        }
       }
     },
-    "alternatives": { "type": "array", "items": { "type": "string" } },
-    "why": { "type": "array", "items": { "type": "string" } },
-    "tips": { "type": "array", "items": { "type": "string" } }
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "why": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tips": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
   }
 }
