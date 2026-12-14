@@ -1,0 +1,47 @@
+{
+  "id": "low-light-night",
+  "name": "Low Light / Night",
+  "summary": "24 fps with a slower shutter to pull in as much light as the small sensor allows.",
+  "useCase": ["Evening streets", "Candle-lit dinners", "Concerts", "Night walks"],
+  "tags": ["night", "low-light"],
+  "cameras": ["HERO13 Black", "HERO12 Black", "HERO11 Black"],
+  "settings": {
+    "resolution": "4K",
+    "aspectRatio": "16:9",
+    "fps": 24,
+    "lens": "Wide",
+    "hypersmooth": "On",
+    "hdr": false,
+    "protune": {
+      "bitrate": "High",
+      "bitDepth": "10-bit",
+      "color": "GoPro",
+      "whiteBalance": "Auto",
+      "isoMin": 100,
+      "isoMax": 1600,
+      "shutter": "1/48",
+      "evComp": -0.5,
+      "sharpness": "Low",
+      "audio": "Auto"
+    }
+  },
+  "regionVariants": {
+    "50Hz": { "fps": 25, "protune": { "shutter": "1/50" } },
+    "60Hz": { "fps": 24, "protune": { "shutter": "1/48" } }
+  },
+  "alternatives": [
+    "Handheld walking at night: Shutter 1/24 is brighter but HyperSmooth will show motion blur trails. Only use it on a tripod or a steady surface.",
+    "Drop to 2.7K if the 4K image is still too noisy; it averages pixels and looks cleaner."
+  ],
+  "why": [
+    "24 fps allows a 1/48 shutter, which collects more light per frame than 1/60 or faster.",
+    "Wide lens uses more of the sensor than Linear, so more light reaches each output pixel.",
+    "EV -0.5 keeps street lights and signs from blowing out; the camera tends to over-brighten dark scenes into grey noise.",
+    "ISO Max 1600 is the usable ceiling. 3200 to 6400 turns into mush on a 1/1.9 inch sensor."
+  ],
+  "tips": [
+    "Stand where there is light on the subject, not behind it.",
+    "A small LED light on the cold-shoe mount helps far more than any setting.",
+    "Keep the lens clean; smudges cause big flares around lights at night."
+  ]
+}
