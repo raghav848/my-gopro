@@ -1,6 +1,6 @@
 # my-gopro
 
-Five tuned video presets for the **GoPro HERO9 Black**, stored as JSON, plus a web app / PWA that shows them as cards and sends them to the camera over Bluetooth.
+Five tuned video presets for the **GoPro HERO9 Black**, stored as JSON, plus a web app / PWA that shows them as cards and applies them to the camera with one QR scan, Protune included.
 
 The main reason this exists: **out of the box, GoPro indoor footage looks worse than a modern phone.** The fix is mostly about stopping the camera from choosing a slow shutter and very high ISO indoors.
 
@@ -40,34 +40,56 @@ All presets use **Protune on, Bit Rate High**, and **Sharpness Low** (Medium for
 
 The HERO9 has a small 1/2.3 inch sensor from 2020. A current phone has a much larger main sensor, a brighter lens and multi-frame computational processing (night-mode denoise, Smart HDR) in video. These presets close a lot of the gap, but in a dim room the phone will still win. **Adding light is the biggest improvement you can make**: open curtains, turn on every lamp, or add a small LED panel (the Media Mod or a cold-shoe mount takes one).
 
-## How to set a preset on the camera (by hand, today)
+## How a preset gets onto the camera: one QR scan
 
-1. Swipe to Video, tap the preset name at the bottom of the screen.
-2. Scroll down and tap **+** to create a new preset (or the pencil icon to edit an existing one).
-3. Set Resolution / FPS, Lens and HyperSmooth.
-4. Turn **Protune** on and set Bit Rate, Shutter, EV Comp, White Balance, ISO Min, ISO Max, Sharpness, Color and Wind.
-5. Name it (e.g. "Indoor") and save. It stays in the preset list.
+The HERO9's Bluetooth API can't change Protune settings, so the app uses **GoPro Labs** instead: GoPro's official experimental firmware, which lets the camera read settings from a QR code through its lens.
 
-Keep the camera on the latest firmware: GoPro Quik app > camera > Update.
+1. Open a preset in the app (on your iPhone).
+2. Point the GoPro at the QR code on the screen, 15–30 cm away.
+3. The camera beeps and applies **everything except Anti-Flicker and Wind**: resolution, FPS, lens, HyperSmooth, bit rate, shutter, EV, white balance, ISO min/max, sharpness and color.
+
+No pairing, no Wi-Fi, no menus. Each scan overwrites the current video preset, so switching looks is just scanning another code.
+
+| Preset | 50Hz code | 60Hz code |
+|---|---|---|
+| Indoor Clean | `mVr4p25e1!NfLcGb1w40i8M1S180x0sL` | `mVr4p30e1!NfLcGb1w40i8M1S180x0sL` |
+| Low Light / Night | `mVr27p25e1!NfWcGb1wAi16M1S180x-.5sL` | `mVr27p24e1!NfWcGb1wAi16M1S180x-.5sL` |
+| Cinematic 24p | `mVr5p24e1!NfLcFb1w55i4M1S180x0sL` | same |
+| Action / Sports | `mVr4p60e2!NfWcGb1wAi4M1S0x0sM` | same |
+| Vlog | `mVr4p25e1!NfHcGb1wAi16M1S0x0sL` | `mVr4p30e1!NfHcGb1wAi16M1S0x0sL` |
+
+How to read one: `mV` video mode · `r4` 4K · `p25` 25 fps · `e1` HyperSmooth On · `!N` short pause · `fL` Linear · `cG` GoPro color · `b1` high bit rate · `w40` 4000K · `i8M1S180` ISO max 800, min 100, 180° shutter (1/50 at 25 fps) · `x0` EV 0 · `sL` sharpness Low. Grammar and order follow GoPro's [Labs command reference](https://gopro.github.io/labs/control/tech/) and their own QR builder.
+
+**Not in the code:**
+- **Anti-Flicker** is a camera preference, not a preset setting. Set it once to your mains frequency, or let the app's optional Bluetooth panel set it.
+- **Wind** stays on the camera's Auto, which switches wind reduction on when it hears wind.
+
+### One-time setup: install Labs firmware (about 5 minutes)
+
+1. On a computer, download **HERO9 Black Labs v1.72.70** from [gopro.github.io/labs](https://gopro.github.io/labs/).
+2. Unzip it and copy the `UPDATE` folder (not the zip) to the top level of the microSD card.
+3. With the camera off, insert the card and power on. It beeps and restarts a few times; a check mark means done.
+
+Charge the battery above 50% first. Labs keeps every standard feature, and you can return to standard firmware any time. Full guide: [gopro.github.io/labs/install](https://gopro.github.io/labs/install/).
 
 ## Dashboard (web app + PWA)
 
-A small React app that shows each preset as a card with a preview, a 50Hz / 60Hz switch, a tick-off checklist of every setting, and a **Send to camera** button.
+A small React app that shows each preset as a card with a preview and a 50Hz / 60Hz switch.
 
-### Sending to the camera: what works where
+Each preset page shows its **QR code** (tap for full screen, which also keeps the screen awake), a table of what the code sets, the one-time Labs setup, and an optional **Bluetooth** panel.
 
-| Device | Browse presets + checklist | One-tap send over Bluetooth |
+### What works where
+
+| | QR code (needs Labs firmware) | Bluetooth (optional) |
 |---|---|---|
-| iPhone (Safari, Home Screen app, Chrome for iOS) | Yes, works offline | **No**: Apple blocks Web Bluetooth on iOS |
-| iPhone with the **Bluefy** browser (App Store) | Yes | Yes |
-| Android (Chrome) | Yes | Yes |
-| Mac / Windows / ChromeOS (Chrome or Edge) | Yes | Yes |
+| Sets | Everything except Anti-Flicker and Wind | Anti-Flicker, resolution, FPS, lens, HyperSmooth |
+| iPhone Safari / Home Screen app | Yes | No: Apple blocks Web Bluetooth on iOS |
+| iPhone with the Bluefy browser | Yes | Yes |
+| Android, Mac, Windows (Chrome/Edge) | Yes | Yes |
 
-**What gets sent:** GoPro's Bluetooth API (Open GoPro) only exposes the basic video settings on the HERO9: **Resolution, FPS, Lens, HyperSmooth and Anti-Flicker**. Protune values (shutter, ISO, white balance, EV, sharpness, color, bit rate, wind) are not in the API, so the app lists them as a checklist to set on the camera. Settings that were sent get ticked automatically.
+Bluetooth uses GoPro's official Open GoPro API and needs firmware v1.70 or later (Labs v1.72.70 is newer). Its only job now is Anti-Flicker; you can skip it if that is already right on the camera.
 
-Bluetooth needs HERO9 firmware **v1.70 or later**. The first time, put the camera in pairing mode: Preferences > Connections > Connect Device > GoPro Quik App.
-
-> The Bluetooth code follows GoPro's official Open GoPro SDK and was tested against a simulated camera, **not yet a real HERO9**. Values marked `verify` in `src/lib/gopro/hero9.ts` are the most likely to need adjusting.
+> Tested here: every QR code rendered by the app was decoded with an independent QR reader and matched the expected command, and the Bluetooth code was run against a simulated camera. **Not yet tested on a real HERO9.**
 
 ### Install on iPhone
 
@@ -99,8 +121,9 @@ Add a file to `presets/` (the number prefix sets the order) following `schema/pr
 presets/                   one JSON file per preset (the source of truth)
 schema/preset.schema.json  shape every preset must follow (HERO9 menu values)
 src/                       dashboard (React + Vite)
+  lib/gopro/labsQr.ts      preset -> GoPro Labs QR command
   lib/gopro/ble.ts         Web Bluetooth client for the Open GoPro API
-  lib/gopro/hero9.ts       preset values -> HERO9 setting IDs
+  lib/gopro/hero9.ts       preset values -> HERO9 Bluetooth setting IDs
 public/                    icons and static files for the PWA
 scripts/                   preset validation, icon generation
 docs/ROADMAP.md            what is done and what is next
