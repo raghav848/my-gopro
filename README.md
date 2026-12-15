@@ -103,11 +103,22 @@ npm run dev        # http://localhost:5173
 npm run build      # validates presets/*.json, type-checks, builds to dist/
 ```
 
-### Deploy to Vercel
+### Deploy to Vercel (manual, from GitHub Actions)
 
-1. In Vercel: **Add New > Project**, import `raghav848/my-gopro`.
-2. Keep the detected settings (framework Vite, build `npm run build`, output `dist`; also in `vercel.json`).
-3. Deploy. Every push to `main` redeploys; pushes to other branches get preview URLs.
+Deploys happen only when you start them. Vercel's automatic deploys on push are switched off in `vercel.json` (`git.deploymentEnabled: false`).
+
+**One-time setup**
+1. Create a token at [vercel.com/account/settings/tokens](https://vercel.com/account/settings/tokens).
+2. In GitHub: **Settings › Secrets and variables › Actions › New repository secret**, name `VERCEL_TOKEN`, paste the token.
+
+**Each deploy**
+1. GitHub › **Actions › Deploy to Vercel › Run workflow**.
+2. Keep **Use workflow from: main**, pick **production** (or **preview**), and run.
+3. The URL appears in the run summary and under the repo's **Deployments**.
+
+The first run links to a Vercel project called `my-gopro`, or creates it if there isn't one. To deploy to a different existing project, also add the secrets `VERCEL_ORG_ID` (Vercel › Settings › General › Vercel ID, or your Team ID) and `VERCEL_PROJECT_ID` (project › Settings › General › Project ID). Production deploys are only allowed from `main`.
+
+The **CI** workflow runs on every pull request and push to `main`. It only validates the presets, type-checks and builds; it never deploys.
 
 Web Bluetooth needs HTTPS, which Vercel provides.
 
@@ -127,4 +138,5 @@ src/                       dashboard (React + Vite)
 public/                    icons and static files for the PWA
 scripts/                   preset validation, icon generation
 docs/ROADMAP.md            what is done and what is next
+.github/workflows/         CI build check, and the manual Vercel deploy
 ```
